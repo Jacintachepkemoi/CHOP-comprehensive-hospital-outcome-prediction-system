@@ -45,12 +45,12 @@ with open('./data/insurance_types.pkl', 'rb') as file:
 
 @app.get("/")
 async def read_root(request: Request):
-    return templates.TemplateResponse("index.html", {"request": request})
+    return templates.TemplateResponse(request, "index.html", {"request": request})
 
 @app.get("/patient_post")
 async def api_demo(request: Request):
     
-    return templates.TemplateResponse("patient_post.html", context={
+    return templates.TemplateResponse(request, "patient_post.html", context={
         "request": request,
         "marital_statuses": marital_statuses,
         "admission_locations": admission_locations,
@@ -113,7 +113,7 @@ async def dashboard(request: Request):
     patient_count_predictions = predict_patient_counts(n_patients, 2)
     print(patient_count_predictions)
 
-    return templates.TemplateResponse("dashboard.html", context={
+    return templates.TemplateResponse(request, "dashboard.html", context={
         "request": request,
         "beds": beds.to_dict(orient="records"),
         "staff": staff.to_dict(orient="records"),
@@ -150,7 +150,7 @@ def predict_patient_counts(current, days):
 async def view_patients(request: Request):
     patients_temp = patients.to_dict(orient="records")
     get_all_patient_predictions()
-    return templates.TemplateResponse("patients.html", context={
+    return templates.TemplateResponse(request, "patients.html", context={
         "request": request, "patients": patients_temp
     })
 
